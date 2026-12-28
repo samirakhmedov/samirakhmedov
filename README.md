@@ -1,78 +1,25 @@
-## Hello there 👋
-### My name is Samir Akhmedov
-### AI engineer | Senior mobile engineer (Flutter, Android)
+<div align="center">
 
-Flutter and Android are my home turf. I'm a senior mobile engineer, and mobile is the base I build everything else on.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Hi, I&#x27;m samirakhmedov"></picture>
 
-These days I also call myself an AI engineer, and here's what I mean by that. I build custom AI flows, I use AI constantly (always with safety in mind), and I automate whatever I can.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-l-dark.svg"><img src="assets/social-l-light.svg" width="27.254%" alt=""></picture><a href="https://t.me/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-1-dark.svg"><img src="assets/social-1-light.svg" width="18.122%" alt="telegram"></picture></a><a href="https://discord.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-2-dark.svg"><img src="assets/social-2-light.svg" width="16.552%" alt="discord"></picture></a><a href="https://x.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-3-dark.svg"><img src="assets/social-3-light.svg" width="10.814%" alt="x"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-r-dark.svg"><img src="assets/social-r-light.svg" width="27.254%" alt=""></picture>
 
-#
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" width="100%" alt="About me"></picture>
 
-### Skills
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jetpackcompose/jetpackcompose-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" height="42" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/claude/claude-original.svg" height="42" />
-</div>
+<a href="https://github.com/samirakhmedov/tg-downloader"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-tg-downloader-dark.svg"><img src="assets/project-tg-downloader-light.svg" width="49%" alt="tg-downloader"></picture></a>&nbsp;<a href="https://github.com/samirakhmedov/app_template"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-app-template-dark.svg"><img src="assets/project-app-template-light.svg" width="49%" alt="app_template"></picture></a>
 
-#
+<a href="https://github.com/samirakhmedov/claude-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-claude-harness-dark.svg"><img src="assets/project-claude-harness-light.svg" width="49%" alt="claude-harness"></picture></a>&nbsp;<a href="https://github.com/samirakhmedov/sea-glass-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sea-glass-android-dark.svg"><img src="assets/project-sea-glass-android-light.svg" width="49%" alt="sea-glass-android"></picture></a>
 
-### Featured Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 
-- **[predictive-back](https://github.com/samirakhmedov/predictive-back)**: Android 17 Settings-style predictive back for Navigation 3 in Compose. It's a library plus a sample app.
-- **[sea-glass-android](https://github.com/samirakhmedov/sea-glass-android)**: a Compose design kit with frosted, refractive glass on Material 3 Expressive (AGSL shaders, springy motion, reduced-motion fallback). Pre-alpha.
-- **[MLKitGenAIShowcase](https://github.com/samirakhmedov/MLKitGenAIShowcase)**: an Android app exploring on-device ML / GenAI.
-- **[AIEdgeShowcase](https://github.com/samirakhmedov/AIEdgeShowcase)**: another Android app exploring on-device ML / GenAI.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Streak"></picture>
 
-#
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg"><img src="assets/wave-light.svg" width="100%" alt=""></picture>
 
-### Beyond code
+<a href="https://example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-1-dark.svg"><img src="assets/button-1-light.svg" width="auto" alt="My website"></picture></a>&nbsp;&nbsp;<a href="https://github.com/samirakhmedov?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-2-dark.svg"><img src="assets/button-2-light.svg" width="auto" alt="All repositories"></picture></a>
 
-Design is a real interest of mine, especially UI/UX and motion design. I care about how an app feels, not only how it works. Away from the screen, theater is another big one for me. It's a good reminder that people are the point of everything I build.
+<a href="https://metawka.github.io/expressive-profile/?from=samirakhmedov"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credit-dark.svg"><img src="assets/credit-light.svg" width="auto" alt="Made with Expressive Profile"></picture></a>
 
-#
-
-### Extras
-
-Also around: [tg-downloader](https://github.com/samirakhmedov/tg-downloader) (a Go Telegram video bot), [FoundationModelsShowcase](https://github.com/samirakhmedov/FoundationModelsShowcase) (iOS counterpart, Apple Foundation Models) and [app_template](https://github.com/samirakhmedov/app_template) (a Flutter template).
-
-#
-
-### Setup
-
-- Editors: Zed IDE, VSCodium
-- Machine: MacBook Pro M3 Pro
-- Devices: Pixel 9, iPhone 11
-- AI: Claude Code
-
-#
-
-### Let's Connect
-
-<div align="left">
-  <a href="mailto:b.samir.akhmedov@gmail.com">
-    <img src="https://img.shields.io/badge/e‑mail-D14836.svg?style=for-the-badge&logo=GMail&logoColor=white" />
-  </a>
-  <a href="https://www.linkedin.com/in/samir-akhmedov-dev/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://t.me/samir_akhmedov_w">
-    <img src="https://img.shields.io/badge/Telegram-blue.svg?&style=for-the-badge&logo=telegram&logoColor=white" />
-  </a>
-  <a href="https://x.com/_nolemretaW">
-    <img src="https://img.shields.io/badge/X-000000.svg?style=for-the-badge&logo=x&logoColor=white" />
-  </a>
 </div>
