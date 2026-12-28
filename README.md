@@ -8,10 +8,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
 
-<a href="https://github.com/samirakhmedov/tg-downloader"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-tg-downloader-dark.svg"><img src="assets/project-tg-downloader-light.svg" width="49%" alt="tg-downloader"></picture></a>&nbsp;<a href="https://github.com/samirakhmedov/app_template"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-app-template-dark.svg"><img src="assets/project-app-template-light.svg" width="49%" alt="app_template"></picture></a>
-
-<a href="https://github.com/samirakhmedov/claude-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-claude-harness-dark.svg"><img src="assets/project-claude-harness-light.svg" width="49%" alt="claude-harness"></picture></a>&nbsp;<a href="https://github.com/samirakhmedov/sea-glass-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sea-glass-android-dark.svg"><img src="assets/project-sea-glass-android-light.svg" width="49%" alt="sea-glass-android"></picture></a>
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Streak"></picture>

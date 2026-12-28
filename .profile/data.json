@@ -1,0 +1,281 @@
+{
+ "key": "bb7aacd2",
+ "stars": 6,
+ "contributions": 2401,
+ "repos": 16,
+ "followers": 18,
+ "languages": [
+  [
+   "Kotlin",
+   5334893
+  ],
+  [
+   "Go",
+   448597
+  ],
+  [
+   "Dart",
+   377531
+  ],
+  [
+   "HTML",
+   280920
+  ],
+  [
+   "Python",
+   131475
+  ],
+  [
+   "Swift",
+   52069
+  ],
+  [
+   "Rust",
+   30545
+  ]
+ ],
+ "days": [
+  [
+   {
+    "c": 95,
+    "day": 13,
+    "today": false
+   },
+   {
+    "c": 92,
+    "day": 14,
+    "today": false
+   },
+   {
+    "c": 26,
+    "day": 15,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 16,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 17,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 18,
+    "today": false
+   },
+   {
+    "c": 115,
+    "day": 19,
+    "today": false
+   }
+  ],
+  [
+   {
+    "c": 76,
+    "day": 20,
+    "today": false
+   },
+   {
+    "c": 65,
+    "day": 21,
+    "today": false
+   },
+   {
+    "c": 228,
+    "day": 22,
+    "today": false
+   },
+   {
+    "c": 191,
+    "day": 23,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 24,
+    "today": false
+   },
+   {
+    "c": 46,
+    "day": 25,
+    "today": false
+   },
+   {
+    "c": 96,
+    "day": 26,
+    "today": false
+   }
+  ],
+  [
+   {
+    "c": 61,
+    "day": 27,
+    "today": false
+   },
+   {
+    "c": 69,
+    "day": 28,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ ],
+ "streak": {
+  "current": 4,
+  "longest": 6
+ },
+ "pins": [],
+ "all": [
+  {
+   "name": "tg-downloader",
+   "url": "https://github.com/samirakhmedov/tg-downloader",
+   "text": "Telegram bot for downloading videos from social media platforms (Instagram, TikTok, YouTube Shorts, Twitter/X) built with clean architecture in Go",
+   "fork": false,
+   "stars": 4,
+   "language": "Go",
+   "topics": []
+  },
+  {
+   "name": "app_template",
+   "url": "https://github.com/samirakhmedov/app_template",
+   "text": "",
+   "fork": false,
+   "stars": 2,
+   "language": "Dart",
+   "topics": []
+  },
+  {
+   "name": "apksim",
+   "url": "https://github.com/samirakhmedov/apksim",
+   "text": "Run Android APKs on an Apple Silicon Mac, and UI tests in Docker CI, as one process: no emulator, no VM, no KVM.",
+   "fork": true,
+   "stars": 0,
+   "language": "Java",
+   "topics": []
+  },
+  {
+   "name": "claude-harness",
+   "url": "https://github.com/samirakhmedov/claude-harness",
+   "text": "Personal Claude Code harness: lightweight flow commands for host or sandbox",
+   "fork": false,
+   "stars": 0,
+   "language": "Shell",
+   "topics": []
+  },
+  {
+   "name": "predictive-back",
+   "url": "https://github.com/samirakhmedov/predictive-back",
+   "text": "Android 17 Settings-style predictive back for Navigation 3",
+   "fork": false,
+   "stars": 0,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "sea-glass-android",
+   "url": "https://github.com/samirakhmedov/sea-glass-android",
+   "text": "Experimental project inspired by Sea Glass concept",
+   "fork": false,
+   "stars": 0,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "zed-ide-flutter-extension",
+   "url": "https://github.com/samirakhmedov/zed-ide-flutter-extension",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": "Rust",
+   "topics": []
+  },
+  {
+   "name": "zed-extensions",
+   "url": "https://github.com/samirakhmedov/zed-extensions",
+   "text": "Extensions for the Zed editor",
+   "fork": true,
+   "stars": 0,
+   "language": "JavaScript",
+   "topics": []
+  },
+  {
+   "name": "amnezia-client",
+   "url": "https://github.com/samirakhmedov/amnezia-client",
+   "text": "Amnezia VPN Client (Desktop+Mobile)",
+   "fork": true,
+   "stars": 0,
+   "language": "C++",
+   "topics": []
+  },
+  {
+   "name": "samirakhmedov",
+   "url": "https://github.com/samirakhmedov/samirakhmedov",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": null,
+   "topics": []
+  },
+  {
+   "name": "AIEdgeShowcase",
+   "url": "https://github.com/samirakhmedov/AIEdgeShowcase",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "MediaPipeGenAIShowcase",
+   "url": "https://github.com/samirakhmedov/MediaPipeGenAIShowcase",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "MLKitGenAIShowcase",
+   "url": "https://github.com/samirakhmedov/MLKitGenAIShowcase",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": "Kotlin",
+   "topics": []
+  },
+  {
+   "name": "FoundationModelsShowcase",
+   "url": "https://github.com/samirakhmedov/FoundationModelsShowcase",
+   "text": "",
+   "fork": false,
+   "stars": 0,
+   "language": "Swift",
+   "topics": []
+  },
+  {
+   "name": "secure_enclave_plus",
+   "url": "https://github.com/samirakhmedov/secure_enclave_plus",
+   "text": "Secure enclave Flutter plugin with some fixes of deprecation errors",
+   "fork": false,
+   "stars": 0,
+   "language": "Swift",
+   "topics": []
+  },
+  {
+   "name": "haptics",
+   "url": "https://github.com/samirakhmedov/haptics",
+   "text": "Package for extensive usage of native haptic feedback possibilities of native mobile!",
+   "fork": false,
+   "stars": 0,
+   "language": "Dart",
+   "topics": []
+  }
+ ]
+}
