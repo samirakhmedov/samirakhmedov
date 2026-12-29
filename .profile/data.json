@@ -1,8 +1,8 @@
 {
- "key": "69abb9d8",
+ "key": "cf55c255",
  "stars": 6,
- "contributions": 2417,
- "repos": 16,
+ "contributions": 2416,
+ "repos": 11,
  "followers": 18,
  "days": [
   [
@@ -172,48 +172,8 @@
    "topics": []
   },
   {
-   "name": "amnezia-client",
-   "url": "https://github.com/samirakhmedov/amnezia-client",
-   "text": "Amnezia VPN Client (Desktop+Mobile)",
-   "fork": true,
-   "stars": 0,
-   "topics": []
-  },
-  {
    "name": "samirakhmedov",
    "url": "https://github.com/samirakhmedov/samirakhmedov",
-   "text": "",
-   "fork": false,
-   "stars": 0,
-   "topics": []
-  },
-  {
-   "name": "AIEdgeShowcase",
-   "url": "https://github.com/samirakhmedov/AIEdgeShowcase",
-   "text": "",
-   "fork": false,
-   "stars": 0,
-   "topics": []
-  },
-  {
-   "name": "MediaPipeGenAIShowcase",
-   "url": "https://github.com/samirakhmedov/MediaPipeGenAIShowcase",
-   "text": "",
-   "fork": false,
-   "stars": 0,
-   "topics": []
-  },
-  {
-   "name": "MLKitGenAIShowcase",
-   "url": "https://github.com/samirakhmedov/MLKitGenAIShowcase",
-   "text": "",
-   "fork": false,
-   "stars": 0,
-   "topics": []
-  },
-  {
-   "name": "FoundationModelsShowcase",
-   "url": "https://github.com/samirakhmedov/FoundationModelsShowcase",
    "text": "",
    "fork": false,
    "stars": 0,
@@ -236,5 +196,5 @@
    "topics": []
   }
  ],
- "privateRepos": 14
+ "privateRepos": 13
 }
