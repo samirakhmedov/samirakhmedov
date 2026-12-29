@@ -1,39 +1,9 @@
 {
- "key": "bb7aacd2",
+ "key": "77171235",
  "stars": 6,
- "contributions": 2401,
+ "contributions": 2406,
  "repos": 16,
  "followers": 18,
- "languages": [
-  [
-   "Kotlin",
-   5334893
-  ],
-  [
-   "Go",
-   448597
-  ],
-  [
-   "Dart",
-   377531
-  ],
-  [
-   "HTML",
-   280920
-  ],
-  [
-   "Python",
-   131475
-  ],
-  [
-   "Swift",
-   52069
-  ],
-  [
-   "Rust",
-   30545
-  ]
- ],
  "days": [
   [
    {
@@ -116,11 +86,15 @@
     "today": false
    },
    {
-    "c": 69,
+    "c": 72,
     "day": 28,
     "today": true
    },
-   null,
+   {
+    "c": 2,
+    "day": 29,
+    "today": false
+   },
    null,
    null,
    null,
@@ -129,7 +103,7 @@
  ],
  "streak": {
   "current": 4,
-  "longest": 6
+  "longest": 5
  },
  "pins": [],
  "all": [
@@ -139,7 +113,6 @@
    "text": "Telegram bot for downloading videos from social media platforms (Instagram, TikTok, YouTube Shorts, Twitter/X) built with clean architecture in Go",
    "fork": false,
    "stars": 4,
-   "language": "Go",
    "topics": []
   },
   {
@@ -148,7 +121,6 @@
    "text": "",
    "fork": false,
    "stars": 2,
-   "language": "Dart",
    "topics": []
   },
   {
@@ -157,7 +129,6 @@
    "text": "Run Android APKs on an Apple Silicon Mac, and UI tests in Docker CI, as one process: no emulator, no VM, no KVM.",
    "fork": true,
    "stars": 0,
-   "language": "Java",
    "topics": []
   },
   {
@@ -166,7 +137,6 @@
    "text": "Personal Claude Code harness: lightweight flow commands for host or sandbox",
    "fork": false,
    "stars": 0,
-   "language": "Shell",
    "topics": []
   },
   {
@@ -175,7 +145,6 @@
    "text": "Android 17 Settings-style predictive back for Navigation 3",
    "fork": false,
    "stars": 0,
-   "language": "Kotlin",
    "topics": []
   },
   {
@@ -184,7 +153,6 @@
    "text": "Experimental project inspired by Sea Glass concept",
    "fork": false,
    "stars": 0,
-   "language": "Kotlin",
    "topics": []
   },
   {
@@ -193,7 +161,6 @@
    "text": "",
    "fork": false,
    "stars": 0,
-   "language": "Rust",
    "topics": []
   },
   {
@@ -202,7 +169,6 @@
    "text": "Extensions for the Zed editor",
    "fork": true,
    "stars": 0,
-   "language": "JavaScript",
    "topics": []
   },
   {
@@ -211,7 +177,6 @@
    "text": "Amnezia VPN Client (Desktop+Mobile)",
    "fork": true,
    "stars": 0,
-   "language": "C++",
    "topics": []
   },
   {
@@ -220,7 +185,6 @@
    "text": "",
    "fork": false,
    "stars": 0,
-   "language": null,
    "topics": []
   },
   {
@@ -229,7 +193,6 @@
    "text": "",
    "fork": false,
    "stars": 0,
-   "language": "Kotlin",
    "topics": []
   },
   {
@@ -238,7 +201,6 @@
    "text": "",
    "fork": false,
    "stars": 0,
-   "language": "Kotlin",
    "topics": []
   },
   {
@@ -247,7 +209,6 @@
    "text": "",
    "fork": false,
    "stars": 0,
-   "language": "Kotlin",
    "topics": []
   },
   {
@@ -256,7 +217,6 @@
    "text": "",
    "fork": false,
    "stars": 0,
-   "language": "Swift",
    "topics": []
   },
   {
@@ -265,7 +225,6 @@
    "text": "Secure enclave Flutter plugin with some fixes of deprecation errors",
    "fork": false,
    "stars": 0,
-   "language": "Swift",
    "topics": []
   },
   {
@@ -274,8 +233,8 @@
    "text": "Package for extensive usage of native haptic feedback possibilities of native mobile!",
    "fork": false,
    "stars": 0,
-   "language": "Dart",
    "topics": []
   }
- ]
+ ],
+ "privateRepos": 14
 }

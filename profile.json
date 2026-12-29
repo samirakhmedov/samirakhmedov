@@ -1,134 +1,87 @@
 {
   "version": 1,
   "login": "samirakhmedov",
-  "seed": "#FF5CA8",
+  "seed": "#769DD3",
   "seedFromAvatar": true,
   "scheme": "tonalSpot",
   "motion": true,
   "iconFill": true,
-  "order": [
-    "hero",
-    "socials",
-    "about",
-    "stack",
-    "projects",
-    "stats",
-    "streak",
-    "wave",
-    "buttons"
-  ],
+  "order": ["hero", "socials", "stack", "projects", "stats", "streak", "wave", "buttons"],
   "hidden": [],
   "hero": {
     "greeting": "Hi, I'm",
-    "name": "",
-    "subtitle": "I build interfaces and small useful tools.",
+    "name": "Samir Akhmedov",
+    "subtitle": "AI Engineer with Mobile Development background",
     "typing": true,
     "avatarShape": "cookie12",
     "chips": [
-      {
-        "icon": "location_on",
-        "label": "Earth"
-      },
-      {
-        "icon": "code",
-        "label": "TypeScript · Python"
-      }
+      { "icon": "location_on", "label": "Baku, Azerbaijan" },
+      { "icon": "code", "label": "Flutter · Android" }
     ]
   },
-  "about": {
-    "title": "About me",
-    "items": [
-      {
-        "icon": "person",
-        "label": "Developer and designer"
-      },
-      {
-        "icon": "code",
-        "label": "Mostly frontend"
-      },
-      {
-        "icon": "palette",
-        "label": "Into Material Design"
-      }
-    ]
-  },
+  "about": { "title": "About me", "items": [] },
   "stack": {
     "title": "Tech stack",
     "groups": [
       {
-        "title": "Main",
+        "title": "Mobile",
         "items": [
-          {
-            "icon": "brand:typescript",
-            "label": "TypeScript"
-          },
-          {
-            "icon": "brand:react",
-            "label": "React"
-          },
-          {
-            "icon": "brand:python",
-            "label": "Python"
-          }
+          { "icon": "brand:flutter", "label": "Flutter" },
+          { "icon": "brand:jetpackcompose", "label": "Jetpack Compose" },
+          { "icon": "brand:android", "label": "Android" }
         ]
       },
       {
         "title": "Tools",
         "items": [
-          {
-            "icon": "brand:git",
-            "label": "Git"
-          },
-          {
-            "icon": "brand:figma",
-            "label": "Figma"
-          },
-          {
-            "icon": "brand:githubactions",
-            "label": "GitHub Actions"
-          }
+          { "icon": "brand:androidstudio", "label": "Android Studio" },
+          { "icon": "brand:xcode", "label": "Xcode" }
+        ]
+      },
+      {
+        "title": "Setup",
+        "items": [
+          { "icon": "brand:zedindustries", "label": "Zed IDE" },
+          { "icon": "brand:vscodium", "label": "VSCodium" },
+          { "icon": "laptop_mac", "label": "MacBook Pro M3 Pro" },
+          { "icon": "mobile", "label": "Pixel 9" },
+          { "icon": "mobile", "label": "iPhone 11" },
+          { "icon": "brand:claudecode", "label": "Claude Code" }
         ]
       }
     ]
   },
   "projects": {
-    "source": "pinned",
-    "repos": [],
-    "overrides": {},
+    "source": "manual",
+    "repos": ["predictive-back", "sea-glass-android", "tg-downloader", "app_template", "claude-harness"],
+    "overrides": {
+      "predictive-back": { "text": "Android 17 Settings-style predictive back for Navigation 3", "icon": "arrow_back" },
+      "sea-glass-android": { "text": "Compose design kit with frosted, refractive glass on Material 3 Expressive. Pre-alpha.", "icon": "palette" },
+      "tg-downloader": { "text": "Telegram bot that downloads media from links sent in chats.", "icon": "download" },
+      "app_template": { "text": "Flutter monorepo template with clean architecture and modular packages.", "icon": "widgets" },
+      "claude-harness": { "text": "Personal Claude Code harness: lightweight flow commands for host or sandbox", "icon": "terminal" }
+    },
     "empty": "No description yet.",
     "fork": "Fork"
   },
   "stats": {
     "title": "GitHub activity",
     "stars": "Stars earned",
-    "contributions": "Contributions this year",
+    "contributions": "Contributions in 1 year",
     "repos": "Public repos",
+    "privateRepos": "Private repos",
     "followers": "Followers",
     "calendar": "Last 21 days",
     "weekdays": "SMTWTFS",
     "languages": "Languages across my repositories",
-    "showLanguages": true
+    "showLanguages": false
   },
-  "streak": {
-    "title": "Streak",
-    "current": "Current streak",
-    "longest": "Longest this year",
-    "days": "days"
-  },
+  "streak": { "title": "Streak", "current": "Current streak", "longest": "Longest in 1 year", "days": "days" },
   "socials": {
     "items": [
-      {
-        "icon": "brand:telegram",
-        "url": "https://t.me/"
-      },
-      {
-        "icon": "brand:discord",
-        "url": "https://discord.com/"
-      },
-      {
-        "icon": "brand:x",
-        "url": "https://x.com/"
-      }
+      { "icon": "brand:linkedin", "url": "https://www.linkedin.com/in/samir-akhmedov-dev/" },
+      { "icon": "brand:telegram", "url": "https://t.me/samir_akhmedov_w" },
+      { "icon": "brand:x", "url": "https://x.com/_nolemretaW" }
     ],
     "variant": "chip",
     "fill": "tonal",
@@ -136,18 +89,7 @@
   },
   "buttons": {
     "items": [
-      {
-        "icon": "language",
-        "label": "My website",
-        "url": "https://example.com",
-        "style": "filled"
-      },
-      {
-        "icon": "book_2",
-        "label": "All repositories",
-        "url": "",
-        "style": "tonal"
-      }
+      { "icon": "book_2", "label": "All repositories", "url": "", "style": "tonal" }
     ]
   }
 }
