@@ -46,14 +46,14 @@ const coreSymbols = [
   "palette", "bolt", "arrow_outward", "favorite", "schedule", "download", "person", "location_on",
   "calendar_month", "deployed_code", "school", "work", "mail", "rocket_launch", "brush", "public",
   "pets", "coffee", "headphones", "photo_camera", "add", "link", "cloud", "database",
-  "translate", "home", "lightbulb", "verified", "psychology", "dark_mode", "light_mode", "drag_indicator", "edit", "visibility_off", "visibility", "close", "delete", "search", "check", "restart_alt", "image", "open_in_new", "upload", "keyboard_arrow_down", "chevron_right", "shuffle", "arrow_back", "contrast", "local_fire_department", "trophy", "share", "content_copy", "wallpaper", "dashboard", "add_photo_alternate", "arrow_forward", "edit_square", "auto_awesome_mosaic", "info", "format_paint", "account_circle", "shapes", "interests", "animation", "folder_open", "progress_activity",
+  "translate", "home", "lightbulb", "verified", "psychology", "dark_mode", "light_mode", "drag_indicator", "edit", "visibility_off", "visibility", "close", "delete", "search", "check", "restart_alt", "image", "open_in_new", "upload", "keyboard_arrow_down", "chevron_right", "shuffle", "arrow_back", "contrast", "local_fire_department", "trophy", "share", "content_copy", "wallpaper", "dashboard", "add_photo_alternate", "arrow_forward", "edit_square", "auto_awesome_mosaic", "info", "format_paint", "account_circle", "shapes", "interests", "animation", "folder_open", "progress_activity", "lock", "laptop_mac", "mobile",
 ];
 const coreBrands = [
   "rust", "dotnet", "python", "typescript", "javascript", "nextdotjs", "openjdk", "hyprland",
   "archlinux", "discord", "git", "githubactions", "react", "nodedotjs", "tauri", "electron", "github",
   "telegram", "vuedotjs", "svelte", "tailwindcss", "figma", "docker", "linux", "go", "kotlin",
   "swift", "cplusplus", "html5", "css", "vite", "postgresql", "android", "flutter", "dart", "php",
-  "x", "youtube", "twitch", "spotify", "vercel", "supabase", "unity", "godotengine", "blender", "instagram", "tiktok", "vk", "bluesky", "mastodon", "reddit", "steam", "boosty", "patreon", "kofi", "buymeacoffee", "devdotto", "medium", "habr", "leetcode", "codepen", "dribbble", "behance", "threads", "pinterest", "whatsapp", "signal", "gmail", "protonmail", "linktree", "itchdotio", "artstation", "soundcloud", "yandexcloud",
+  "x", "youtube", "twitch", "spotify", "vercel", "supabase", "unity", "godotengine", "blender", "instagram", "tiktok", "vk", "bluesky", "mastodon", "reddit", "steam", "boosty", "patreon", "kofi", "buymeacoffee", "devdotto", "medium", "habr", "leetcode", "dribbble", "behance", "threads", "pinterest", "whatsapp", "signal", "gmail", "protonmail", "linktree", "itchdotio", "artstation", "soundcloud", "yandexcloud", "jetpackcompose", "androidstudio", "xcode", "claudecode", "zedindustries", "vscodium",
 ];
 const core = { symbol: {}, brand: {} };
 for (const n of coreSymbols) {

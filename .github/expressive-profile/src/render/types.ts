@@ -56,6 +56,7 @@ export interface Config {
     stars: string;
     contributions: string;
     repos: string;
+    privateRepos: string;
     followers: string;
     calendar: string;
     weekdays: string;
@@ -79,7 +80,6 @@ export interface Repo {
   text: string;
   fork: boolean;
   stars: number;
-  language: string | null;
   topics: string[];
 }
 
@@ -94,7 +94,7 @@ export interface Data {
   contributions: number;
   repos: number;
   followers: number;
-  languages: [string, number][];
+  privateRepos: number;
   days: (Day | null)[][];
   streak: { current: number; longest: number };
   pins: Repo[];
@@ -103,7 +103,7 @@ export interface Data {
 
 export interface Icons {
   symbol: Record<string, string>;
-  brand: Record<string, { t: string; d: string; c?: string }>;
+  brand: Record<string, { t: string; d: string; c?: string; v?: number }>;
 }
 
 export type Palette = Record<string, string>;

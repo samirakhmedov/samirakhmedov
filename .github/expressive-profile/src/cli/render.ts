@@ -3,8 +3,8 @@ import { dirname } from "node:path";
 import core from "../render/core-icons.json";
 import { readme, render, streakOf, type Config, type Data, type Day, type Icons, type Repo } from "../render";
 
-const NOISE = new Set(["Inno Setup", "Batchfile", "PowerShell", "VBScript", "Shell", "Makefile", "Dockerfile"]);
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+const privateToken = process.env.PROFILE_TOKEN || "";
 
 async function graphql<T>(query: string, variables: object = {}): Promise<T> {
   const r = await fetch("https://api.github.com/graphql", {
@@ -17,7 +17,7 @@ async function graphql<T>(query: string, variables: object = {}): Promise<T> {
   return j.data;
 }
 
-const REPO = `name url description isFork stargazerCount primaryLanguage{name} repositoryTopics(first:10){nodes{topic{name}}}`;
+const REPO = `name url description isFork stargazerCount repositoryTopics(first:10){nodes{topic{name}}}`;
 
 interface RawRepo {
   name: string;
@@ -25,9 +25,7 @@ interface RawRepo {
   description: string | null;
   isFork: boolean;
   stargazerCount: number;
-  primaryLanguage: { name: string } | null;
   repositoryTopics: { nodes: { topic: { name: string } }[] };
-  languages?: { edges: { size: number; node: { name: string } }[] };
 }
 
 function repo(n: RawRepo): Repo {
@@ -37,36 +35,40 @@ function repo(n: RawRepo): Repo {
     text: (n.description || "").trim(),
     fork: n.isFork,
     stars: n.stargazerCount,
-    language: n.primaryLanguage?.name ?? null,
     topics: n.repositoryTopics.nodes.map((t) => t.topic.name),
   };
 }
 
-function languages(nodes: RawRepo[]): [string, number][] {
-  const sum: Record<string, number> = {};
-  for (const r of nodes) {
-    if (r.isFork) continue;
-    for (const e of r.languages?.edges ?? []) if (!NOISE.has(e.node.name)) sum[e.node.name] = (sum[e.node.name] ?? 0) + e.size;
+async function privateRepoCount(login: string, previous?: number): Promise<number> {
+  if (!privateToken) throw new Error("PROFILE_TOKEN is not set");
+  let count = 0;
+  for (let page = 1; ; page++) {
+    const r = await fetch(`https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=100&page=${page}`, {
+      headers: { Authorization: `Bearer ${privateToken}`, "User-Agent": "expressive-profile" },
+    });
+    if (!r.ok) throw new Error(`private repository request failed: HTTP ${r.status}`);
+    const list = (await r.json()) as { private: boolean; owner: { login: string } }[];
+    if (list.some((x) => !x.private || x.owner.login.toLowerCase() !== login.toLowerCase()))
+      throw new Error("PROFILE_TOKEN does not list only the profile owner's private repositories");
+    count += list.length;
+    if (list.length < 100) break;
   }
-  return Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  if (count === 0) throw new Error("PROFILE_TOKEN lists no private repositories");
+  if (previous !== undefined && count < previous && process.env.ALLOW_LOWER_PRIVATE_COUNT !== "true")
+    throw new Error("private repository count dropped: check the token's repository access, or run with allow_lower_private_count");
+  return count;
 }
 
-async function fetchData(login: string): Promise<Data> {
-  const LANGS = "languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}";
+async function fetchData(login: string): Promise<Omit<Data, "privateRepos">> {
   const { user } = await graphql<{ user: any }>(
     `query($login:String!){user(login:$login){
       followers{totalCount}
-      repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:STARGAZERS,direction:DESC}){totalCount nodes{${REPO} ${LANGS}}}
+      repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:STARGAZERS,direction:DESC}){totalCount nodes{${REPO}}}
       pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{${REPO}}}}
       contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount date weekday}}}}}}`,
     { login },
   );
   const nodes: RawRepo[] = user.repositories.nodes;
-  let langs = languages(nodes);
-  try {
-    const { viewer } = await graphql<{ viewer: any }>(`{viewer{login repositories(ownerAffiliations:OWNER,first:100){nodes{isFork ${LANGS}}}}}`);
-    if (viewer.login.toLowerCase() === login.toLowerCase()) langs = languages(viewer.repositories.nodes);
-  } catch {}
   const today = new Date().toISOString().slice(0, 10);
   const days: (Day | null)[][] = [];
   for (const w of user.contributionsCollection.contributionCalendar.weeks.slice(-3)) {
@@ -84,7 +86,6 @@ async function fetchData(login: string): Promise<Data> {
     contributions: user.contributionsCollection.contributionCalendar.totalContributions,
     repos: user.repositories.totalCount,
     followers: user.followers.totalCount,
-    languages: langs,
     days,
     streak: streakOf(counts),
     pins: user.pinnedItems.nodes.filter(Boolean).map(repo),
@@ -121,7 +122,8 @@ async function main() {
   mkdirSync(".profile", { recursive: true });
   const cacheFile = ".profile/data.json";
   const cached = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : null;
-  const data = await fetchData(config.login);
+  const privateRepos = await privateRepoCount(config.login, cached?.privateRepos);
+  const data: Data = { ...(await fetchData(config.login)), privateRepos };
   const ava = await avatar(config.login);
   const { days, ...rest } = data;
   const day = new Date().toISOString().slice(0, 10);

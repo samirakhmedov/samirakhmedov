@@ -1,4 +1,4 @@
-import { about, AUTO_ICONS, buttons, card, credit, hero, projectList, projectView, SITE_URL, socials, stack, stats, streak, wave } from "./blocks";
+import { about, AUTO_ICONS, buttons, card, hero, projectList, projectView, socials, stack, stats, streak, wave } from "./blocks";
 import { esc } from "./kit";
 import { palette } from "./palette";
 import type { BlockId, Config, Data, Icons, Lang } from "./types";
@@ -60,6 +60,7 @@ export function defaults(login: string, lang: Lang): Config {
       stars: ru ? "Звёзд получено" : "Stars earned",
       contributions: ru ? "Вкладов за год" : "Contributions this year",
       repos: ru ? "Публичных репо" : "Public repos",
+      privateRepos: ru ? "Приватных репо" : "Private repos",
       followers: ru ? "Подписчиков" : "Followers",
       calendar: ru ? "Последние 21 день" : "Last 21 days",
       weekdays: ru ? "ВПВСЧПС" : "SMTWTFS",
@@ -164,14 +165,13 @@ export function render(c: Config, d: Data, all: Icons, avatar: string | null, th
     const ctx = { c, d, p, i: icons };
     const put = (name: string, svg: string) => (files[`assets/${name}-${theme}.svg`] = svg);
     put("hero", hero(ctx, avatar));
-    put("about", about(ctx));
+    if (c.order.includes("about") && !c.hidden.includes("about")) put("about", about(ctx));
     put("stack", stack(ctx));
     put("stats", stats(ctx));
     put("wave", wave(ctx));
     put("streak", streak(ctx));
     for (const [name, svg] of Object.entries(socials(ctx))) put(name, svg);
     for (const [name, svg] of Object.entries(buttons(ctx))) put(name, svg);
-    put("credit", credit(ctx));
     repos.forEach((r, n) => put(`project-${slug(r.name)}`, card(ctx, r, n)));
   }
   return files;
@@ -222,6 +222,5 @@ export function readme(c: Config, d: Data, files: Record<string, string>) {
       parts.push(linkRow(files, "button", links, "auto", "&nbsp;&nbsp;"));
     }
   }
-  parts.push(`<a href="${SITE_URL}?from=${encodeURIComponent(c.login)}">${pic("credit", "Made with Expressive Profile", "auto")}</a>`);
   return '<div align="center">\n\n' + parts.join("\n\n") + "\n\n</div>\n";
 }

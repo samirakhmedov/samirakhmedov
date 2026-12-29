@@ -95,7 +95,7 @@ export function icon(icons: Icons, name: string, x: number, y: number, size: num
   if (name.startsWith("brand:")) {
     const b = icons.brand[name.slice(6)];
     if (!b) return "";
-    return `<path d="${b.d}" fill="${fill}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / 24).toFixed(4)})"/>`;
+    return `<path d="${b.d}" fill="${fill}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / (b.v ?? 24)).toFixed(4)})"/>`;
   }
   const d = icons.symbol[name];
   if (!d) return "";

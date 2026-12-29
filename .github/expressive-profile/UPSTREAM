@@ -1,0 +1,11 @@
+upstream: https://github.com/metawka/expressive-profile
+version: v1.2.0
+commit: f852b8a36dc83923d374b2bcba03652338000049
+license: MIT (see LICENSE)
+changed files:
+- src/cli/render.ts
+- src/render/blocks.ts
+- src/render/index.ts
+- src/render/kit.ts
+- src/render/types.ts
+- scripts/assets.mjs

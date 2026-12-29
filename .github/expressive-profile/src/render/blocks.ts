@@ -19,26 +19,7 @@ const ICON_RULES: [string[], string][] = [
   [["terminal", "cli", "shell", "dotfiles", "hyprland"], "terminal"],
 ];
 
-const LANG_ICONS: Record<string, string> = {
-  Rust: "brand:rust",
-  Python: "brand:python",
-  TypeScript: "brand:typescript",
-  JavaScript: "brand:javascript",
-  "C#": "brand:dotnet",
-  Java: "brand:openjdk",
-  Go: "brand:go",
-  Kotlin: "brand:kotlin",
-  Swift: "brand:swift",
-  "C++": "brand:cplusplus",
-  Dart: "brand:dart",
-  PHP: "brand:php",
-  HTML: "brand:html5",
-  CSS: "brand:css",
-  Vue: "brand:vuedotjs",
-  Svelte: "brand:svelte",
-};
-
-export const AUTO_ICONS = [...new Set([...ICON_RULES.map(([, n]) => n), ...Object.values(LANG_ICONS), "code"])];
+export const AUTO_ICONS = [...new Set([...ICON_RULES.map(([, n]) => n), "code"])];
 
 interface Ctx {
   c: Config;
@@ -194,14 +175,7 @@ export function stack(ctx: Ctx) {
 function pickIcon(repo: Repo) {
   const hay = ` ${repo.name} ${repo.text} ${repo.topics.join(" ")} `.toLowerCase().replace(/-/g, " ");
   for (const [keys, name] of ICON_RULES) if (keys.some((k) => hay.includes(k))) return name;
-  return (repo.language && LANG_ICONS[repo.language]) || "code";
-}
-
-function repoTags(repo: Repo) {
-  const tags = repo.language ? [repo.language] : [];
-  const hay = `${repo.text} ${repo.topics.join(" ")}`.toLowerCase();
-  if (hay.includes("winui") && !tags.includes("WinUI 3")) tags.push("WinUI 3");
-  return tags;
+  return "code";
 }
 
 export function projectList(c: Config, d: Data) {
@@ -218,7 +192,7 @@ export function projectView(c: Config, repo: Repo, index: number) {
     text: o.text || repo.text || c.projects.empty,
     icon: o.icon || pickIcon(repo),
     shape: o.shape || CARD_SHAPES[index % CARD_SHAPES.length],
-    tags: repoTags(repo),
+    tags: [] as string[],
   };
 }
 
@@ -255,35 +229,31 @@ export function card(ctx: Ctx, repo: Repo, index: number) {
     b.push(g);
     x += cw + 6;
   });
-  const label = String(repo.stars);
-  const sw = textWidth(label, 14, 600);
-  b.push(pop(
-    icon(i, "star", w - 24 - sw - 22, 188, 19, p.primary) + txt(w - 24, 203, label, 14, p.onSurfaceVariant, { weight: 600, anchor: "end" }),
-    d0 + 0.4,
-  ));
+  if (repo.stars > 0) {
+    const label = String(repo.stars);
+    const sw = textWidth(label, 14, 600);
+    b.push(pop(
+      icon(i, "star", w - 24 - sw - 22, 188, 19, p.primary) + txt(w - 24, 203, label, 14, p.onSurfaceVariant, { weight: 600, anchor: "end" }),
+      d0 + 0.4,
+    ));
+  }
   return svg(w, h, b.join(""), v.title, c.motion);
 }
 
 // Stats
+// First colour with a WCAG contrast of at least 4.5 on the fill; black or white always reaches it.
+function readable(bg: string, candidates: string[]) {
+  const under = luminance(bg.slice(1));
+  return candidates.find((fg) => {
+    const over = luminance(fg.slice(1));
+    return (Math.max(over, under) + 0.05) / (Math.min(over, under) + 0.05) >= 4.5;
+  })!;
+}
+
 export function stats(ctx: Ctx) {
   const { c, d, p, i } = ctx;
   const s = c.stats;
-  const langs = s.showLanguages ? d.languages : [];
-  const total = langs.reduce((a, [, v]) => a + v, 0) || 1;
-  const legend: [number, number, string][] = [];
-  let x = 28;
-  let row = 0;
-  for (const [name, v] of langs) {
-    const label = `${name} ${((100 * v) / total).toFixed(1)}%`.replace(".0%", "%");
-    const lw = 15 + textWidth(label, 14, 500) + 18;
-    if (x + lw > W - 28) {
-      x = 28;
-      row++;
-    }
-    legend.push([x, row, label]);
-    x += lw;
-  }
-  const h = s.showLanguages && langs.length ? 400 + row * 26 : 310;
+  const h = 394;
   const b = [`<rect width="${W}" height="${h}" rx="32" fill="${p.surfaceContainerLow}"/>`];
   b.push(sectionTitle(28, 26, s.title, "monitoring", ctx));
   const tiles: [string, number, string, ShapeName][] = [
@@ -303,6 +273,14 @@ export function stats(ctx: Ctx) {
     b.push(txt(tx + 20, ty + 78, fit(label, 14, 152, 500), 14, p.onSurfaceVariant, { weight: 500 }));
     b.push("</g>");
   });
+  const value = String(d.privateRepos);
+  b.push('<g class="up" style="animation-delay:0.42s">');
+  b.push(`<rect x="28" y="300" width="${W - 56}" height="72" rx="24" fill="${p.surfaceContainerHigh}"/>`);
+  b.push(`<path d="${shape("cookie12", 62, 336, 18)}" fill="${p.primaryContainer}"/>`);
+  b.push(icon(i, "lock", 52, 326, 20, p.onPrimaryContainer));
+  b.push(txt(90, 346, value, 30, p.onSurface, { weight: 700 }));
+  b.push(txt(90 + textWidth(value, 30, 700) + 12, 345, s.privateRepos, 14, p.onSurfaceVariant, { weight: 500 }));
+  b.push("</g>");
   const rx = 432;
   b.push(txt(rx, 100, s.calendar, 14, p.onSurfaceVariant, { weight: 600, cls: "fade", delay: 0.1 }));
   const gap = 6;
@@ -324,34 +302,13 @@ export function stats(ctx: Ctx) {
         return;
       }
       const lvl = day.c === 0 ? 0 : Math.min(4, 1 + Math.floor((3 * day.c) / peak + 0.5));
-      const fg = lvl >= 3 ? p.onPrimary : p.onSurfaceVariant;
+      const fg = readable(levels[lvl], [lvl >= 3 ? p.onPrimary : p.onSurfaceVariant, p.onSurface, p.onPrimary, "#ffffff", "#000000"]);
       let cell = `<rect x="${x.toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${ch}" rx="14" fill="${levels[lvl]}"/>`;
       if (day.today) cell += `<rect x="${(x - 3).toFixed(1)}" y="${y - 3}" width="${(cw + 6).toFixed(1)}" height="${ch + 6}" rx="17" fill="none" stroke="${p.primary}" stroke-width="2"/>`;
       cell += txt(x + cw / 2, y + ch / 2 + 5, String(day.day), 14, fg, { weight: 600, anchor: "middle" });
       b.push(`<g class="pop" style="animation-delay:${delay.toFixed(3)}s">${cell}</g>`);
     });
   });
-  if (s.showLanguages && langs.length) {
-    const ly = 322;
-    b.push(txt(28, ly, s.languages, 14, p.onSurfaceVariant, { weight: 600, cls: "fade", delay: 0.3 }));
-    const surf = p.surfaceContainerLow;
-    const colors = [p.primary, p.tertiary, p.secondary, mix(p.primary, surf, 0.45), mix(p.tertiary, surf, 0.45), mix(p.secondary, surf, 0.45), p.outline, p.outlineVariant];
-    const bw = W - 56;
-    const gaps = 4 * (langs.length - 1);
-    const widths = langs.map(([, v]) => Math.max(8, ((bw - gaps) * v) / total));
-    const k = (bw - gaps) / (widths.reduce((a, v) => a + v, 0) || 1);
-    let sx = 28;
-    const segs = widths.map((sw, n) => {
-      const r = `<rect x="${sx.toFixed(1)}" y="${ly + 12}" width="${(sw * k).toFixed(1)}" height="14" rx="7" fill="${colors[n % colors.length]}"/>`;
-      sx += sw * k + 4;
-      return r;
-    });
-    b.push(`<g class="grow" style="animation-delay:.4s">${segs.join("")}</g>`);
-    legend.forEach(([lx, lrow, label], n) => {
-      const ly2 = ly + 50 + lrow * 26;
-      b.push(pop(`<circle cx="${lx + 5}" cy="${ly2 - 5}" r="5" fill="${colors[n % colors.length]}"/>` + txt(lx + 15, ly2, label, 14, p.onSurfaceVariant, { weight: 500 }), 0.6 + n * 0.06, "fade"));
-    });
-  }
   return svg(W, h, b.join(""), s.title, c.motion);
 }
 
@@ -505,11 +462,4 @@ export function wave({ c, p }: Ctx) {
     `<clipPath id="w"><rect x="0" y="0" width="${W}" height="${h}"/></clipPath><g clip-path="url(#w)">` +
     `<path class="wave" d="M${pts.join(" L")}" fill="none" stroke="${p.primary}" stroke-width="5" stroke-linecap="round"/></g>`;
   return svg(W, h, body, "divider", c.motion);
-}
-
-export function credit({ p }: Ctx) {
-  const label = "Made with Expressive Profile";
-  const size = 12;
-  const w = textWidth(label, size, 500) + 4;
-  return svg(w, 18, txt(2, 13, label, size, p.onSurfaceVariant, { weight: 500, extra: ' opacity=".7"' }), label, false);
 }

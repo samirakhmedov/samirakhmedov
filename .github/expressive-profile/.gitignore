@@ -1,0 +1,4 @@
+node_modules/
+public/
+src/render/fontdata.ts
+src/render/core-icons.json
